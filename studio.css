@@ -24,19 +24,15 @@
 .model select{width:100%;padding:10px;margin-top:6px;background:white;font:inherit;color:var(--text);border:1px solid #718b7c;border-radius:6px;min-height:44px}
 .model button,.ex .model button{background:transparent;font:inherit;color:#294d3e;border:1px solid #648571;border-radius:30px;padding:8px 20px;cursor:pointer;min-height:44px}
 .result{flex-basis:100%;font-variant-numeric:tabular-nums}
-.result>div:not(.balance){display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;border-top:1px solid #bccfc2;padding:10px 0}
+.result>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;border-top:1px solid #bccfc2;padding:10px 0}
 .result small{display:block;line-height:1.4}
-.balance{margin:14px 0}
-.balance>div{display:grid;grid-template-columns:2rem 1fr 3rem;gap:10px;align-items:center;margin-bottom:8px;text-align:right}
-.balance>div>div{height:20px;position:relative;background:linear-gradient(90deg,transparent 49.6%,#63756c 49.6% 50.4%,transparent 50.4%)}
-.balance i{display:block;position:absolute;height:100%;transition:width .35s,left .35s}
 .selected{background:#f6cd75!important}
 .priorities details summary{color:inherit}
 .priorities details p{font-size:.92rem}
 .inspect{padding:15px;background:#e6eee7}
 @media(min-width:901px){.project-card{transition:transform .28s,border-color .28s}.project-card:hover{transform:translateY(-4px);border-color:#688674}}
 @media(max-width:560px){.model{padding:16px;gap:10px}.result{font-size:.92rem}.preview strong{font-size:1.4rem}.project-card{padding:20px}.pv-7{padding-right:0}.pv-7 .mini{display:none}.priorities details summary{font-size:.79rem}.priorities details p{font-size:.82rem}.ex .sample{padding:6px 10px}.post .next a{font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){.balance i,.project-card{transition:none}.project-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}.project-card:hover{transform:none}}
 .result svg{width:100%;display:block;margin-bottom:10px}
 .compare{padding:14px 0}
 .compare label{display:block;margin-block:16px}
@@ -51,3 +47,5 @@
 }
 @keyframes drift{to{translate:0 24px}}
 @keyframes grow{from{scale:1 .25}to{scale:1 1}}
+
+@media(min-width:901px){.workstream:first-of-type .pv-1{max-width:100%}.project-grid .project-card:has(.pv-1){grid-column:1/-1}}

@@ -24,15 +24,6 @@ function model(parent, title, fields, compute){
 }
 const line=(a,b)=>'<div><span>'+a+'</span><b>'+b+'</b></div>';
 const range=(from,n,step=1)=>Array.from({length:n},(_,i)=>from+i*step);
-if(key==='film-finance'){
- model(one('#film'),'Test the funding gap',[['Receipt month',range(1,9),8],['Cost overrun (%)',[0,5,10,15,20],0]],(month,over)=>{
- let cash=800;
- const points=[100,240,260,200,140,60,0,0].map((v,i)=>cash+=(i+1===month?200:0)-v*(1+over/100));
- const gap=Math.max(0,-Math.min(...points));
- return line('Peak funding gap','£'+money(gap)+'k')+line('Unfunded after month 8','£'+money(Math.max(0,-cash))+'k')+
- '<div class="balance">'+points.map((v,i)=>'<div><span>M'+(i+1)+'</span><div><i style="left:'+Math.min(50,50+v/20)+'%;width:'+Math.abs(v/20)+'%;background:'+(v<-.001?'#a44d2c':'#34735e')+'"></i></div><b>'+money(Math.round(v))+'</b></div>').join('')+'</div><small>Left of zero = shortfall. Values rounded to £1k.</small>';
- });
-}
 if(key==='home-first'){
  model(one('#home'),'Test the long-run assumptions',[['Cost of equity (%)',range(11,5),13],['Growth (%)',[5,6,7],6],['Sustainable ROE (%)',range(12,13),16]],(k,g,r)=>{
  const pb=(r-g)/(k-g);
@@ -138,8 +129,8 @@ if(box){
  const portrait=one('.portrait');
  if(portrait && CSS.supports('animation-timeline: scroll()'))portrait.classList.add('depth');
  const previews=[
- [70,46,20,0,-14,-20,-20,0],[13,16,20.2],[5.03,7.03,6.26,8.26],null,[75,30],[2,1,1],null,[57.9,69.6,82.3],[40,30,20,10],[0,-1,1,1,-1]];
- const labels=['Cash balance · £10k units','Cost of equity, assumed ROE, implied ROE','VaR and CVaR, base and stress','','Debt weight before and after flotation','Recommendations by priority and feasibility group','Illustration of screening stages','Low, base and high enterprise value','Equities, bonds, property, cash','Samples 2 and 5 had exceptions'];
+ [13,16,20.2],[5.03,7.03,6.26,8.26],null,[75,30],[2,1,1],null,[57.9,69.6,82.3],[40,30,20,10],[0,-1,1,1,-1]];
+ const labels=['Cost of equity, assumed ROE, implied ROE','VaR and CVaR, base and stress','','Debt weight before and after flotation','Recommendations by priority and feasibility group','Illustration of screening stages','Low, base and high enterprise value','Equities, bonds, property, cash','Samples 2 and 5 had exceptions'];
  all('.preview').forEach((el,i)=>{
  const data=previews[i];if(!data)return;
  const chart=make('div','mini','');chart.setAttribute('aria-hidden','true');chart.title=labels[i];
